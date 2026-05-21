@@ -1,0 +1,9 @@
+# Local Netlify dev cache (do not deploy)
+.netlify/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+
+# Keep private/all_students.json in git — required for Netlify Functions on deploy
