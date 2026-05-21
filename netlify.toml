@@ -1,0 +1,49 @@
+<<<<<<< HEAD
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "18"
+
+[functions]
+  node_bundler = "esbuild"
+
+[functions.search]
+  timeout = 10
+  memory = 1024
+
+=======
+# Netlify production config
+# Deploy: connect this folder/repo at https://app.netlify.com
+
+[build]
+  publish = "."
+  functions = "netlify/functions"
+  # No build command — static HTML + serverless functions only
+  command = ""
+
+[functions]
+  node_bundler = "esbuild"
+  # Node 18+ for modern fs/import support
+  node_version = "18"
+
+[functions.search]
+  # Free plan max is 10s; Pro can raise to 26
+  timeout = 10
+  # Large JSON (~24MB) needs more memory when parsing
+  memory = 1024
+
+# Block direct HTTP access to private data (extra safety; Netlify also keeps /private off CDN)
+>>>>>>> 1d93f1c33ea2c76d0094654b8f876dafa4be3cf2
+[[redirects]]
+  from = "/private/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/all_students.json"
+  to = "/404.html"
+  status = 404
+  force = true

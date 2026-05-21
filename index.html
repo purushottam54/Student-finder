@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TERMINAL://student_db_access</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="matrix-bg"></div>
+  
+  <div class="min-h-screen p-4">
+    <div class="terminal-window max-w-full mx-auto">
+      <!-- Terminal Header -->
+      <div class="terminal-header">
+        <div class="flex items-center gap-3">
+          <div class="window-controls">
+            <div class="window-control control-close"></div>
+            <div class="window-control control-minimize"></div>
+            <div class="window-control control-maximize"></div>
+          </div>
+          <span class="text-xs font-bold">TERMINAL://student_database_v2.1.0</span>
+        </div>
+        <div class="text-xs access-granted">ACCESS GRANTED</div>
+      </div>
+
+      <div class="terminal-content">
+        <!-- System Info -->
+        <div class="system-info mb-6">
+          <div class="mb-2">████████  █████   ████████   █████</div>
+          <div class="mb-2">╚══██╔══╝██╔══██╗╚══██╔══╝██╔══██╗</div>
+          <div class="mb-2">   ██║   ███████║   ██║   ███████║</div>
+          <div class="mb-2">   ██║   ██╔══██║   ██║   ██╔══██║</div>
+          <div class="mb-4">   ██║   ██║  ██║   ██║   ██║  ██║</div>
+          <div class="mb-2">STUDENT DATABASE BREACH INITIATED...</div>
+          <div class="mb-2">DECRYPTING EDUCATIONAL RECORDS...</div>
+          <div class="terminal-prompt blinking">AWAITING COMMANDS</div>
+        </div>
+
+        <!-- Command Interface -->
+        <div class="mb-6">
+          <div class="mb-2 text-xs text-cyan-400">QUERY PARAMETERS:</div>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-3 mb-3">
+            <input id="search" type="text" placeholder="SEARCH_STRING (name, roll, course...)" 
+                   class="command-line md:col-span-2" autocomplete="off">
+            <select id="yearFilter" class="command-line">
+              <option value="">ALL_YEARS</option>
+            </select>
+            <select id="statusFilter" class="command-line">
+              <option value="">ALL_STATUS</option>
+              <option value="PURSUING">PURSUING</option>
+              <option value="PASSED OUT">PASSED_OUT</option>
+            </select>
+          </div>
+          <button id="exportCsv" class="hacker-button">EXTRACT_DATA</button>
+        </div>
+
+        <!-- Stats Panel -->
+        <div id="stats" class="stats-panel"></div>
+
+        <!-- Data Grid -->
+        <div class="data-grid">
+          <div class="overflow-x-auto">
+            <table class="min-w-full">
+              <thead class="grid-header">
+                <tr>
+                  <th class="grid-cell">ID</th>
+                  <th class="grid-cell">IDENTITY</th>
+                  <th class="grid-cell">ROLL</th>
+                  <th class="grid-cell">PROGRAM</th>
+                  <th class="grid-cell">INSTITUTE</th>
+                  <th class="grid-cell">SEM</th>
+                  <th class="grid-cell">DIV</th>
+                  <th class="grid-cell">YEARS</th>
+                  <th class="grid-cell">PAYABLE</th>
+                  <th class="grid-cell">PAID</th>
+                  <th class="grid-cell">CATEGORY</th>
+                  <th class="grid-cell">STATUS</th>
+                  <th class="grid-cell">ACCESS</th>
+                </tr>
+              </thead>
+              <tbody id="tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Pagination -->
+        <div id="pagination" class="pagination-panel"></div>
+
+        <!-- Footer -->
+        <div class="mt-8 text-xs system-info">
+          <div>WARNING: Unauthorized access detected. All activities are being monitored.</div>
+          <div>Data served via secure Netlify Function — raw JSON is not public.</div>
+          <div>Local dev: install Netlify CLI, then run <code>netlify dev</code></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "dypdata-student-db",
+  "private": true,
+  "description": "Student database UI with Netlify Functions",
+  "engines": {
+    "node": ">=18"
+  }
+}
